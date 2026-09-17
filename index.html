@@ -7,147 +7,678 @@
   <title>ChipCraftLab — Electronics · AI · Systems Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Interactive Cyber Network Canvas -->
+  <canvas id="cyber-canvas" class="cyber-canvas"></canvas>
+
+  <!-- Ambient Glows and Grid -->
   <div class="grid-bg"></div>
   <div class="glow glow-a"></div>
   <div class="glow glow-b"></div>
+  <div class="glow glow-c"></div>
 
+  <!-- Header Navigation -->
   <header class="nav">
     <a class="brand" href="#">
       <img src="assets/logo.png" alt="ChipCraftLab logo">
     </a>
-    <nav>
-      <a href="#work">Projects</a>
-      <a href="#focus">Focus</a>
-      <a href="#about">About</a>
-      <a class="nav-cta" href="https://github.com/ChipCraftLab" target="_blank" rel="noopener">GitHub ↗</a>
-    </nav>
+    <div class="nav-center">
+      <nav>
+        <a href="#work">Projects</a>
+        <a href="#experiments" class="nav-highlight">Hardware Lab</a>
+        <a href="#focus">Focus</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="nav-telemetry">
+        <span class="telemetry-pulse"></span>
+        <span class="telemetry-text">SYS://ONLINE</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-cta" href="https://github.com/ChipCraftLab" target="_blank" rel="noopener">
+        <span>GitHub</span>
+        <span class="cta-arrow">↗</span>
+      </a>
+    </div>
   </header>
 
   <main>
+    <!-- Hero Section -->
     <section class="hero">
       <div class="hero-copy">
         <div class="eyebrow"><span class="pulse"></span> BUILD · SIMULATE · AUTOMATE</div>
-        <h1>Engineering the<br><span>future of electronics.</span></h1>
+        <h1 class="hero-title" data-scramble="Engineering the future of electronics.">
+          Engineering the<br><span>future of electronics.</span>
+        </h1>
         <p class="hero-text">
           Open-source tools and experiments at the intersection of
           <strong>embedded systems, EDA, AI and intelligent automation.</strong>
         </p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/ChipCraftLab" target="_blank" rel="noopener">Explore GitHub <span>→</span></a>
-          <a class="button secondary" href="#work">See what we're building</a>
+          <a class="button primary" href="#experiments">
+            <span>Explore Hardware Lab</span>
+            <span class="btn-arrow">↓</span>
+          </a>
+          <a class="button secondary" href="https://github.com/ChipCraftLab" target="_blank" rel="noopener">
+            <span>GitHub Profile</span>
+            <span class="btn-arrow">↗</span>
+          </a>
         </div>
         <div class="metrics">
-          <div><b>01</b><span>Embedded</span></div>
-          <div><b>02</b><span>EDA</span></div>
-          <div><b>03</b><span>AI Agents</span></div>
-          <div><b>04</b><span>Automation</span></div>
+          <div class="metric-box">
+            <b>01</b>
+            <span>Embedded</span>
+            <div class="metric-bar"><div class="metric-fill f-1"></div></div>
+          </div>
+          <div class="metric-box">
+            <b>02</b>
+            <span>EDA</span>
+            <div class="metric-bar"><div class="metric-fill f-2"></div></div>
+          </div>
+          <div class="metric-box">
+            <b>03</b>
+            <span>AI Agents</span>
+            <div class="metric-bar"><div class="metric-fill f-3"></div></div>
+          </div>
+          <div class="metric-box">
+            <b>04</b>
+            <span>Automation</span>
+            <div class="metric-bar"><div class="metric-fill f-4"></div></div>
+          </div>
         </div>
       </div>
 
       <div class="hero-chip">
-        <div class="chip-frame">
+        <div class="chip-frame tilt-target">
           <div class="scan"></div>
-          <img src="assets/logo.png" alt="" />
+          <div class="corner-bracket c-tl"></div>
+          <div class="corner-bracket c-tr"></div>
+          <div class="corner-bracket c-bl"></div>
+          <div class="corner-bracket c-br"></div>
+          <img src="assets/logo.png" alt="ChipCraftLab Chip Emblem" />
+          <div class="chip-hud-overlay">
+            <span class="hud-line-1">CHIP: SILICON_REV_C</span>
+            <span class="hud-line-2">CORE: DUAL_150MHZ</span>
+          </div>
         </div>
         <div class="orbit orbit-1"></div>
         <div class="orbit orbit-2"></div>
-        <div class="chip-label"><span>CHIPCRAFTLAB</span><small>SYS.STATUS / ONLINE</small></div>
+        <div class="orbit orbit-3"></div>
+        
+        <!-- Futuristic Floating Telemetry Tags -->
+        <div class="hud-tag tag-top">
+          <span class="pulse-cyan"></span>
+          <span class="tag-title">STATUS: ACTIVE</span>
+          <span class="tag-val">150 MHz PLL</span>
+        </div>
+        <div class="hud-tag tag-bottom">
+          <span class="tag-icon">⚡</span>
+          <span class="tag-title">BUS MONITOR</span>
+          <span class="tag-val">SPI · I2C · UART</span>
+        </div>
+
+        <div class="chip-label">
+          <span>CHIPCRAFTLAB</span>
+          <small>SYS.STATUS / ONLINE</small>
+        </div>
       </div>
     </section>
 
+    <!-- Interactive Bus Logic Visualizer Strip -->
+    <div class="bus-ticker-wrap">
+      <div class="bus-ticker">
+        <div class="ticker-channel">
+          <span class="ch-label">CLK</span>
+          <div class="signal-wave wave-clk"></div>
+        </div>
+        <div class="ticker-channel">
+          <span class="ch-label">MOSI</span>
+          <div class="signal-wave wave-data"></div>
+        </div>
+        <div class="ticker-channel">
+          <span class="ch-label">MISO</span>
+          <div class="signal-wave wave-data-alt"></div>
+        </div>
+        <div class="ticker-channel">
+          <span class="ch-label">CS_N</span>
+          <div class="signal-wave wave-cs"></div>
+        </div>
+        <div class="ticker-status">
+          <span class="status-pill">LOGIC ANALYZER // LIVE TRACE</span>
+          <span class="baud-rate">BAUD: 921600 · 8-N-1</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selected Work Section -->
     <section id="work" class="section">
       <div class="section-head">
         <div>
-          <div class="eyebrow">SELECTED WORK</div>
-          <h2>Things we're <span>crafting.</span></h2>
+          <div class="eyebrow"><span class="pulse"></span> SELECTED WORK</div>
+          <h2 data-scramble="Things we're crafting.">Things we're <span>crafting.</span></h2>
         </div>
         <p>From silicon-level concepts to developer tooling, the goal is simple: make electronics engineering more capable, observable and automated.</p>
       </div>
 
       <div class="cards">
-        <article class="card featured">
-          <div class="card-top"><span class="tag">01 · EDA</span><span class="arrow">↗</span></div>
+        <article class="card featured tilt-target">
+          <div class="card-shimmer"></div>
+          <div class="corner-bracket c-tl"></div>
+          <div class="corner-bracket c-tr"></div>
+          <div class="card-top">
+            <span class="tag"><i class="tag-dot"></i>01 · EDA</span>
+            <span class="arrow">↗</span>
+          </div>
           <div class="icon">▣</div>
           <h3>EmbedXLab IDE</h3>
-          <p>An AI-assisted electronics development environment bringing code generation, simulation, debugging and engineering workflows into one place.</p>
-          <div class="chips"><span>IDE</span><span>AI</span><span>Embedded</span></div>
+          <p>An AI-assisted electronics development environment bringing code generation, simulation, debugging and engineering workflows into one unified workspace.</p>
+          <div class="chips"><span>IDE</span><span>AI</span><span>Embedded</span><span>Firmware</span></div>
         </article>
 
-        <article class="card">
-          <div class="card-top"><span class="tag">02 · AUTOMATION</span><span class="arrow">↗</span></div>
+        <article class="card tilt-target">
+          <div class="card-shimmer"></div>
+          <div class="corner-bracket c-tl"></div>
+          <div class="corner-bracket c-tr"></div>
+          <div class="card-top">
+            <span class="tag"><i class="tag-dot"></i>02 · AUTOMATION</span>
+            <span class="arrow">↗</span>
+          </div>
           <div class="icon">⌁</div>
           <h3>EDA Agents + MCP</h3>
-          <p>Connecting AI agents with design and simulation tools so repetitive engineering actions can become executable workflows.</p>
-          <div class="chips"><span>MCP</span><span>Agents</span><span>EDA</span></div>
+          <p>Connecting AI agents with circuit design, PCB layouts and simulation tools via Model Context Protocol so repetitive actions become executable workflows.</p>
+          <div class="chips"><span>MCP</span><span>Agents</span><span>EDA</span><span>Tools</span></div>
         </article>
 
-        <article class="card">
-          <div class="card-top"><span class="tag">03 · EMBEDDED</span><span class="arrow">↗</span></div>
+        <article class="card tilt-target card-glow-embedded">
+          <div class="card-shimmer"></div>
+          <div class="corner-bracket c-tl"></div>
+          <div class="corner-bracket c-tr"></div>
+          <div class="card-top">
+            <span class="tag tag-accent"><i class="tag-dot"></i>03 · EMBEDDED</span>
+            <span class="arrow">↓</span>
+          </div>
           <div class="icon">⌘</div>
           <h3>Hardware Experiments</h3>
-          <p>Practical experiments with microcontrollers, firmware, peripherals, debugging and real hardware — documented for learning and reuse.</p>
-          <div class="chips"><span>STM32</span><span>Firmware</span><span>Debug</span></div>
+          <p>Practical bare-metal projects with microcontrollers, hardware-tested drivers, FPGA digital design, peripherals, and high-frequency animations.</p>
+          <div class="chips"><span>RP2040</span><span>8051</span><span>Verilog</span><span>ESP8266</span></div>
+          <div class="card-action-bar">
+            <a href="#experiments" class="jump-lab-btn">
+              <span>View 6 Lab Repos</span>
+              <span class="btn-arrow-down">↓</span>
+            </a>
+          </div>
         </article>
       </div>
     </section>
 
+    <!-- DEDICATED HARDWARE EXPERIMENTS & EMBEDDED LAB SECTION -->
+    <section id="experiments" class="section hardware-section">
+      <div class="cyber-glow-bg"></div>
+      
+      <div class="section-head hardware-head">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> BARE-METAL & SILICON LAB</div>
+          <h2 data-scramble="Hardware Experiments.">Hardware <span>Experiments.</span></h2>
+        </div>
+        <p>Direct hardware implementations, tested firmware drivers, FPGA digital synthesis modules, and educational lab courses open-sourced on GitHub.</p>
+      </div>
+
+      <!-- Futuristic Category Filter HUD -->
+      <div class="lab-filter-bar">
+        <div class="filter-hud-label">// FILTER_BY_DOMAIN:</div>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">
+            <span class="f-bracket">[</span> ALL SYSTEMS <span class="f-count">6</span> <span class="f-bracket">]</span>
+          </button>
+          <button class="filter-btn" data-filter="mcu">
+            <span class="f-bracket">[</span> MICROCONTROLLERS <span class="f-count">4</span> <span class="f-bracket">]</span>
+          </button>
+          <button class="filter-btn" data-filter="fpga">
+            <span class="f-bracket">[</span> FPGA & VERILOG <span class="f-count">1</span> <span class="f-bracket">]</span>
+          </button>
+          <button class="filter-btn" data-filter="display">
+            <span class="f-bracket">[</span> DISPLAYS & GRAPHICS <span class="f-count">1</span> <span class="f-bracket">]</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Repositories Grid -->
+      <div class="repo-grid">
+        
+        <!-- Repo 1: micropython-embedded-course -->
+        <article class="repo-card tilt-target" data-category="mcu">
+          <div class="card-shimmer"></div>
+          <div class="corner-bracket c-tl"></div>
+          <div class="corner-bracket c-tr"></div>
+          <div class="corner-bracket c-bl"></div>
+          <div class="corner-bracket c-br"></div>
+          
+          <div class="repo-meta-top">
+            <span class="badge badge-featured">
+              <span class="pulse-cyan"></span> LAB COURSE · RP2040 / RP2350
+            </span>
+            <div class="repo-lang">
+              <span class="lang-dot dot-py"></span> Python
+            </div>
+          </div>
+
+          <div class="repo-header">
+            <div class="repo-icon">⚡</div>
+            <div class="repo-titles">
+              <h3><a href="https://github.com/ChipCraftLab/micropython-embedded-course" target="_blank" rel="noopener">micropython-embedded-course</a></h3>
+              <span class="repo-arch">Raspberry Pi Pico & Pico 2 W · RP2040 / RP2350</span>
+            </div>
+          </div>
+
+          <p class="repo-desc">
+            Comprehensive MicroPython Embedded Systems Laboratory Course covering hardware architecture, peripheral interfacing (GPIO, ADC, PWM, I2C, SPI, UART), sensor modules, and practical laboratory exercises.
+          </p>
+
+          <div class="chips repo-chips">
+            <span>RP2040</span>
+            <span>Pico 2 W</span>
+            <span>MicroPython</span>
+            <span>Sensors</span>
+            <span>Embedded Lab</span>
+          </div>
+
+          <div class="repo-footer">
+            <a class="repo-link" href="https://github.com/ChipCraftLab/micropython-embedded-course" target="_blank" rel="noopener">
+              <span>View Repository</span>
+              <span class="arrow">↗</span>
+            </a>
+            <button class="copy-clone-btn" data-url="https://github.com/ChipCraftLab/micropython-embedded-course.git" title="Copy git clone command">
+              <span class="btn-copy-icon">⎘</span>
+              <span class="btn-copy-text">Clone</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Repo 2: 8051_universal_codes -->
+        <article class="repo-card tilt-target" data-category="mcu">
+          <div class="card-shimmer"></div>
+          <div class="corner-bracket c-tl"></div>
+          <div class="corner-bracket c-tr"></div>
+          <div class="corner-bracket c-bl"></div>
+          <div class="corner-bracket c-br"></div>
+
+          <div class="repo-meta-top">
+            <span class="badge badge-verified">
+              <span class="pulse-green"></span> HARDWARE TESTED · MCS-51
+            </span>
+            <div class="repo-lang">
+              <span class="lang-dot dot-c"></span> C
+            </div>
+          </div>
+
+          <div class="repo-header">
+            <div class="repo-icon">⚙</div>
+            <div class="repo-titles">
+              <h3><a href="https://github.com/ChipCraftLab/8051_universal_codes" target="_blank" rel="noopener">8051_universal_codes</a></h3>
+              <span class="repo-arch">8051 Microcontroller · Keil C51 · Universal Drivers</span>
+            </div>
+          </div>
+
+          <p class="repo-desc">
+            Production-tested library of ready-to-use 8051 embedded C drivers verified on physical silicon. Includes UART serial communication, hardware timers, interrupts, 16x2 LCD, keypad scanning, and ADC routines.
+          </p>
+
+          <div class="chips repo-chips">
+            <span>8051</span>
+            <span>Embedded C</span>
+            <span>Keil C51</span>
+            <span>UART</span>
+            <span>Timers</span>
+            <span>LCD</span>
+          </div>
+
+          <div class="repo-footer">
+            <a class="repo-link" href="https://github.com/ChipCraftLab/8051_universal_codes" target="_blank" rel="noopener">
+              <span>View Repository</span>
+              <span class="arrow">↗</span>
+            </a>
+            <button class="copy-clone-btn" data-url="https://github.com/ChipCraftLab/8051_universal_codes.git" title="Copy git clone command">
+              <span class="btn-copy-icon">⎘</span>
+              <span class="btn-copy-text">Clone</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Repo 3: verilog -->
+        <article class="repo-card tilt-target" data-category="fpga">
+          <div class="card-shimmer"></div>
+          <div class="corner-bracket c-tl"></div>
+          <div class="corner-bracket c-tr"></div>
+          <div class="corner-bracket c-bl"></div>
+          <div class="corner-bracket c-br"></div>
+
+          <div class="repo-meta-top">
+            <span class="badge badge-fpga">
+              <span class="pulse-purple"></span> DIGITAL DESIGN · FPGA
+            </span>
+            <div class="repo-lang">
+              <span class="lang-dot dot-verilog"></span> Verilog
+            </div>
+          </div>
+
+          <div class="repo-header">
+            <div class="repo-icon">❖</div>
+            <div class="repo-titles">
+              <h3><a href="https://github.com/ChipCraftLab/verilog" target="_blank" rel="noopener">verilog</a></h3>
+              <span class="repo-arch">FPGA Development Boards · Digital Logic Modules</span>
+            </div>
+          </div>
+
+          <p class="repo-desc">
+            Synthesizable Verilog HDL modules designed for FPGA boards. Implements sensor interfacing protocols, Finite State Machines (FSMs), high-speed serial receivers, clock dividers, and digital logic circuits.
+          </p>
+
+          <div class="chips repo-chips">
+            <span>FPGA</span>
+            <span>Verilog HDL</span>
+            <span>Synthesis</span>
+            <span>State Machines</span>
+            <span>Digital Logic</span>
+          </div>
+
+          <div class="repo-footer">
+            <a class="repo-link" href="https://github.com/ChipCraftLab/verilog" target="_blank" rel="noopener">
+              <span>View Repository</span>
+              <span class="arrow">↗</span>
+            </a>
+            <button class="copy-clone-btn" data-url="https://github.com/ChipCraftLab/verilog.git" title="Copy git clone command">
+              <span class="btn-copy-icon">⎘</span>
+              <span class="btn-copy-text">Clone</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Repo 4: RPI_Pico -->
+        <article class="repo-card tilt-target" data-category="mcu">
+          <div class="card-shimmer"></div>
+          <div class="corner-bracket c-tl"></div>
+          <div class="corner-bracket c-tr"></div>
+          <div class="corner-bracket c-bl"></div>
+          <div class="corner-bracket c-br"></div>
+
+          <div class="repo-meta-top">
+            <span class="badge badge-featured">
+              <span class="pulse-cyan"></span> DRIVER SUITE · RP2040
+            </span>
+            <div class="repo-lang">
+              <span class="lang-dot dot-py"></span> Python
+            </div>
+          </div>
+
+          <div class="repo-header">
+            <div class="repo-icon">◈</div>
+            <div class="repo-titles">
+              <h3><a href="https://github.com/ChipCraftLab/RPI_Pico" target="_blank" rel="noopener">RPI_Pico</a></h3>
+              <span class="repo-arch">Raspberry Pi Pico · MicroPython Peripheral Interfacing</span>
+            </div>
+          </div>
+
+          <p class="repo-desc">
+            Modular MicroPython driver collection for Raspberry Pi Pico microcontroller hardware interfacing. Provides clean libraries for environmental sensors, displays, motor controllers, analog inputs, and serial buses.
+          </p>
+
+          <div class="chips repo-chips">
+            <span>RP2040</span>
+            <span>MicroPython</span>
+            <span>Sensors</span>
+            <span>I2C</span>
+            <span>SPI</span>
+            <span>PWM</span>
+          </div>
+
+          <div class="repo-footer">
+            <a class="repo-link" href="https://github.com/ChipCraftLab/RPI_Pico" target="_blank" rel="noopener">
+              <span>View Repository</span>
+              <span class="arrow">↗</span>
+            </a>
+            <button class="copy-clone-btn" data-url="https://github.com/ChipCraftLab/RPI_Pico.git" title="Copy git clone command">
+              <span class="btn-copy-icon">⎘</span>
+              <span class="btn-copy-text">Clone</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Repo 5: oled_animation -->
+        <article class="repo-card tilt-target" data-category="display">
+          <div class="card-shimmer"></div>
+          <div class="corner-bracket c-tl"></div>
+          <div class="corner-bracket c-tr"></div>
+          <div class="corner-bracket c-bl"></div>
+          <div class="corner-bracket c-br"></div>
+
+          <div class="repo-meta-top">
+            <span class="badge badge-accent">
+              <span class="pulse-cyan"></span> GRAPHICS & BUFFERS · ESP8266
+            </span>
+            <div class="repo-lang">
+              <span class="lang-dot dot-cpp"></span> C++
+            </div>
+          </div>
+
+          <div class="repo-header">
+            <div class="repo-icon">▥</div>
+            <div class="repo-titles">
+              <h3><a href="https://github.com/ChipCraftLab/oled_animation" target="_blank" rel="noopener">oled_animation</a></h3>
+              <span class="repo-arch">NodeMCU ESP8266 / Arduino · SSD1306 / SH1106</span>
+            </div>
+          </div>
+
+          <p class="repo-desc">
+            Real-time procedural animations, bitmap rendering, and custom graphic frame sequences optimized for I2C and SPI monochrome OLED displays using NodeMCU (ESP8266) and Arduino microcontrollers.
+          </p>
+
+          <div class="chips repo-chips">
+            <span>C++</span>
+            <span>SSD1306</span>
+            <span>ESP8266</span>
+            <span>NodeMCU</span>
+            <span>OLED Graphics</span>
+          </div>
+
+          <div class="repo-footer">
+            <a class="repo-link" href="https://github.com/ChipCraftLab/oled_animation" target="_blank" rel="noopener">
+              <span>View Repository</span>
+              <span class="arrow">↗</span>
+            </a>
+            <button class="copy-clone-btn" data-url="https://github.com/ChipCraftLab/oled_animation.git" title="Copy git clone command">
+              <span class="btn-copy-icon">⎘</span>
+              <span class="btn-copy-text">Clone</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Repo 6: 8051_learning -->
+        <article class="repo-card tilt-target" data-category="mcu">
+          <div class="card-shimmer"></div>
+          <div class="corner-bracket c-tl"></div>
+          <div class="corner-bracket c-tr"></div>
+          <div class="corner-bracket c-bl"></div>
+          <div class="corner-bracket c-br"></div>
+
+          <div class="repo-meta-top">
+            <span class="badge badge-verified">
+              <span class="pulse-green"></span> ARCHITECTURE · MCS-51 CORE
+            </span>
+            <div class="repo-lang">
+              <span class="lang-dot dot-c"></span> C
+            </div>
+          </div>
+
+          <div class="repo-header">
+            <div class="repo-icon">⌬</div>
+            <div class="repo-titles">
+              <h3><a href="https://github.com/ChipCraftLab/8051_learning" target="_blank" rel="noopener">8051_learning</a></h3>
+              <span class="repo-arch">8051 Fundamentals · Registers · Assembly & C</span>
+            </div>
+          </div>
+
+          <p class="repo-desc">
+            Foundational architecture repository dissecting the MCS-51 microcontroller. Explores SFR memory maps, instruction set timing, interrupt vectors, stack manipulation, and register-level embedded firmware routines.
+          </p>
+
+          <div class="chips repo-chips">
+            <span>8051</span>
+            <span>MCS-51</span>
+            <span>Assembly</span>
+            <span>Embedded C</span>
+            <span>Computer Arch</span>
+          </div>
+
+          <div class="repo-footer">
+            <a class="repo-link" href="https://github.com/ChipCraftLab/8051_learning" target="_blank" rel="noopener">
+              <span>View Repository</span>
+              <span class="arrow">↗</span>
+            </a>
+            <button class="copy-clone-btn" data-url="https://github.com/ChipCraftLab/8051_learning.git" title="Copy git clone command">
+              <span class="btn-copy-icon">⎘</span>
+              <span class="btn-copy-text">Clone</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Real-Time Hardware Oscilloscope & Telemetry Console -->
+      <div class="lab-oscilloscope-box">
+        <div class="scope-header">
+          <div class="scope-title">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="scope-id">CHIPCRAFTLAB // OSCILLOSCOPE & BUS ANALYZER · REALTIME HARDWARE SIMULATION</span>
+          </div>
+          <div class="scope-meta">
+            <span class="scope-freq">CH1: 10.00 kHz PWM</span>
+            <span class="scope-vpp">VPP: 3.3V CMOS</span>
+            <span class="scope-state">[CAPTURE: ARMED]</span>
+          </div>
+        </div>
+        <div class="scope-body">
+          <canvas id="scope-canvas" class="scope-canvas"></canvas>
+          <div class="scope-hud-readout">
+            <div><label>TIME/DIV</label><span>50 µs</span></div>
+            <div><label>VOLTS/DIV</label><span>1.0 V</span></div>
+            <div><label>TRIG</label><span>RISING EDGE</span></div>
+            <div><label>SOURCE</label><span>GPIO_PICO_CH0</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Focus Section -->
     <section id="focus" class="section focus">
       <div class="focus-visual">
-        <div class="terminal">
-          <div class="terminal-bar"><i></i><i></i><i></i><span>chipcraftlab / system.log</span></div>
-          <pre><span class="muted">$</span> init chipcraftlab
+        <div class="terminal tilt-target">
+          <div class="card-shimmer"></div>
+          <div class="terminal-bar">
+            <i></i><i></i><i></i><span>chipcraftlab / system.log</span>
+            <div class="term-status">ONLINE</div>
+          </div>
+          <pre><span class="muted">$</span> init chipcraftlab --mode=hyperdrive
 
-<span class="cyan">[ OK ]</span> embedded systems
-<span class="cyan">[ OK ]</span> electronic design automation
-<span class="cyan">[ OK ]</span> AI-assisted engineering
-<span class="cyan">[ OK ]</span> simulation & debugging
-<span class="cyan">[ OK ]</span> agentic workflows
+<span class="cyan">[ OK ]</span> embedded systems & bare-metal silicon
+<span class="cyan">[ OK ]</span> electronic design automation (EDA)
+<span class="cyan">[ OK ]</span> AI-assisted hardware engineering
+<span class="cyan">[ OK ]</span> oscilloscope & bus protocol debugging
+<span class="cyan">[ OK ]</span> agentic autonomous synthesis
 
 <span class="muted">$</span> mission --run
 <span class="white">> Make complex engineering workflows simpler.</span>
-<span class="white">> Turn ideas into testable systems.</span>
-<span class="white">> Automate the boring parts.</span>
+<span class="white">> Turn ideas into physical, testable systems.</span>
+<span class="white">> Automate repetitive schematic & firmware tasks.</span>
 
-<span class="cyan">READY_</span><span class="cursor"></span></pre>
+<span class="cyan">SYS_READY >></span> <span class="cursor"></span></pre>
         </div>
       </div>
       <div class="focus-copy">
-        <div class="eyebrow">OUR FOCUS</div>
-        <h2>Where <span>hardware</span> meets intelligence.</h2>
+        <div class="eyebrow"><span class="pulse"></span> OUR FOCUS</div>
+        <h2 data-scramble="Where hardware meets intelligence.">Where <span>hardware</span> meets intelligence.</h2>
         <p>ChipCraftLab explores a more connected electronics workflow — where design tools, firmware, simulation and AI can work together instead of living in isolated silos.</p>
         <div class="focus-list">
-          <div><b>01</b><div><strong>Design</strong><small>Build circuits, firmware and developer tools.</small></div></div>
-          <div><b>02</b><div><strong>Simulate</strong><small>Test ideas before they reach the bench.</small></div></div>
-          <div><b>03</b><div><strong>Automate</strong><small>Turn repeatable engineering tasks into agents.</small></div></div>
+          <div>
+            <b>01</b>
+            <div>
+              <strong>Design & Bare-Metal Silicon</strong>
+              <small>Develop circuits, register-level drivers, and modern developer tools for physical chips.</small>
+            </div>
+          </div>
+          <div>
+            <b>02</b>
+            <div>
+              <strong>Simulate & Verify</strong>
+              <small>Simulate bus protocols, logic signals, and firmware behavior before silicon fabrication.</small>
+            </div>
+          </div>
+          <div>
+            <b>03</b>
+            <div>
+              <strong>Automate with Intelligent Agents</strong>
+              <small>Transform repetitive EDA, routing, and testing workflows into autonomous pipelines.</small>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- About Section -->
     <section id="about" class="section about">
-      <div class="about-box">
+      <div class="about-box tilt-target">
+        <div class="card-shimmer"></div>
+        <div class="corner-bracket c-tl"></div>
+        <div class="corner-bracket c-tr"></div>
+        <div class="corner-bracket c-bl"></div>
+        <div class="corner-bracket c-br"></div>
         <div>
-          <div class="eyebrow">CHIPCRAFTLAB</div>
-          <h2>Built by an engineer.<br><span>For engineers.</span></h2>
+          <div class="eyebrow"><span class="pulse"></span> CHIPCRAFTLAB LABS</div>
+          <h2 data-scramble="Built by an engineer. For engineers.">Built by an engineer.<br><span>For engineers.</span></h2>
         </div>
-        <p>
-          ChipCraftLab is an independent engineering lab focused on practical,
-          open and experimental technology. Expect embedded projects, EDA tooling,
-          AI experiments, simulations, documentation and ideas that turn into working systems.
-        </p>
-        <a class="button primary" href="https://github.com/ChipCraftLab" target="_blank" rel="noopener">Visit the GitHub profile →</a>
+        <div>
+          <p>
+            ChipCraftLab is an independent engineering lab focused on practical,
+            open and experimental technology. Expect embedded projects, EDA tooling,
+            AI experiments, simulations, documentation and ideas that turn into working systems.
+          </p>
+          <div class="about-actions">
+            <a class="button primary" href="https://github.com/ChipCraftLab" target="_blank" rel="noopener">
+              <span>Visit the GitHub profile</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- Futuristic Footer -->
   <footer>
-    <div class="footer-brand">CHIPCRAFT<span>LAB</span></div>
-    <div>ELECTRONICS · AI · SYSTEMS DESIGN</div>
-    <div>© 2026 ChipCraftLab</div>
+    <div class="footer-left">
+      <div class="footer-brand">CHIPCRAFT<span>LAB</span></div>
+      <div class="footer-sub">ELECTRONICS · AI · SYSTEMS DESIGN</div>
+    </div>
+    <div class="footer-center">
+      <span class="pulse-cyan"></span>
+      <span class="mono">NODE ID: CCL-NODE-01 // ALL SYSTEMS GO</span>
+    </div>
+    <div class="footer-right">
+      <div>© 2026 ChipCraftLab · Open-Source Engineering</div>
+    </div>
   </footer>
+
+  <!-- Futuristic HUD Toast for Clone URL Copy -->
+  <div id="hud-toast" class="hud-toast">
+    <div class="toast-bracket">[</div>
+    <span class="toast-icon">⚡</span>
+    <span id="toast-message" class="toast-msg">COMMAND COPIED TO CLIPBOARD</span>
+    <div class="toast-bracket">]</div>
+  </div>
 
   <script src="script.js"></script>
 </body>
