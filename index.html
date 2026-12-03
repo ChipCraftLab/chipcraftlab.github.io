@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="ChipCraftLab — Electronics, Embedded Systems, EDA, AI and intelligent automation." />
-  <title>ChipCraftLab — Electronics · AI · Systems Design</title>
+  <meta name="description" content="ChipCraftLab — Home of EmbedXLab IDE, open-source embedded systems, EDA tooling, AI agents, and hardware automation." />
+  <title>ChipCraftLab — EmbedXLab IDE · Electronics · AI · Systems Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2.0" />
+  <link rel="stylesheet" href="style.css?v=2.1" />
 </head>
 <body>
   <!-- Interactive Cyber Network Canvas -->
@@ -20,6 +20,13 @@
   <div class="glow glow-b"></div>
   <div class="glow glow-c"></div>
 
+  <!-- Top Open-Source Release Banner -->
+  <div class="release-banner">
+    <span class="release-pill">NEW RELEASE · v1.3.0</span>
+    <span class="release-text"><strong>EmbedXLab IDE</strong> is now open-source under <strong>GNU AGPL-3.0</strong> — Cloud-Native ARM, ESP32 &amp; Arduino IDE</span>
+    <a class="release-link" href="https://github.com/ChipCraftLab/embedxlab-ide" target="_blank" rel="noopener">Explore Repo ↗</a>
+  </div>
+
   <!-- Header Navigation -->
   <header class="nav">
     <a class="brand" href="#">
@@ -27,8 +34,9 @@
     </a>
     <div class="nav-center">
       <nav>
+        <a href="#embedxlab" class="nav-highlight">EmbedXLab IDE</a>
         <a href="#work">Projects</a>
-        <a href="#experiments" class="nav-highlight">Hardware Lab</a>
+        <a href="#experiments">Hardware Lab</a>
         <a href="#focus">Focus</a>
         <a href="#about">About</a>
       </nav>
@@ -58,12 +66,12 @@
           <strong>embedded systems, EDA, AI and intelligent automation.</strong>
         </p>
         <div class="actions">
-          <a class="button primary" href="#experiments">
-            <span>Explore Hardware Lab</span>
+          <a class="button primary" href="#embedxlab">
+            <span>Featured: EmbedXLab IDE</span>
             <span class="btn-arrow">↓</span>
           </a>
-          <a class="button secondary" href="https://github.com/ChipCraftLab" target="_blank" rel="noopener">
-            <span>GitHub Profile</span>
+          <a class="button secondary" href="https://github.com/ChipCraftLab/embedxlab-ide" target="_blank" rel="noopener">
+            <span>embedxlab-ide on GitHub</span>
             <span class="btn-arrow">↗</span>
           </a>
         </div>
@@ -153,6 +161,106 @@
       </div>
     </div>
 
+    <!-- HIGHLIGHTED PRODUCT SHOWCASE: EMBEDXLAB IDE -->
+    <section id="embedxlab" class="section flagship-section">
+      <div class="flagship-banner tilt-target">
+        <div class="card-shimmer"></div>
+        <div class="corner-bracket c-tl"></div>
+        <div class="corner-bracket c-tr"></div>
+        <div class="corner-bracket c-bl"></div>
+        <div class="corner-bracket c-br"></div>
+
+        <div class="flagship-grid">
+          <div class="flagship-copy">
+            <div class="flagship-badges">
+              <span class="badge badge-featured"><span class="pulse-cyan"></span> HIGHLIGHTED PRODUCT · v1.3.0</span>
+              <span class="badge badge-verified"><span class="pulse-green"></span> GNU AGPL-3.0 OPEN SOURCE</span>
+            </div>
+            <h2 class="flagship-title" data-scramble="EmbedXLab IDE">EmbedXLab <span>IDE</span></h2>
+            <p class="flagship-subtitle">
+              Cloud-native embedded firmware development, native multi-architecture compilation, hardware GDB debugging, and browser-direct USB flashing — built for ARM Cortex-M, ESP32, and Arduino.
+            </p>
+
+            <div class="flagship-features">
+              <div class="flagship-feat">
+                <span class="feat-icon">⚡</span>
+                <div>
+                  <strong>Native Toolchains</strong>
+                  <small>ARM GNU GCC 14 + CMake + Ninja (Mbed CE) &amp; Arduino CLI (AVR / ESP32)</small>
+                </div>
+              </div>
+              <div class="flagship-feat">
+                <span class="feat-icon">🔌</span>
+                <div>
+                  <strong>Web Serial &amp; Hardware Debug</strong>
+                  <small>In-browser ESP32/AVR flashing, GDB/PyOCD, CMSIS-SVD registers &amp; .map analyzer</small>
+                </div>
+              </div>
+              <div class="flagship-feat">
+                <span class="feat-icon">🛡️</span>
+                <div>
+                  <strong>Enterprise Multi-Tenant Security</strong>
+                  <small>Session auth, RBAC, IDOR &amp; path-traversal guards, WebSocket auth &amp; 22 SuperAdmin modules</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="chips flagship-chips">
+              <span>ARM GCC 14</span>
+              <span>Mbed CE</span>
+              <span>ESP32</span>
+              <span>Arduino AVR</span>
+              <span>Web Serial</span>
+              <span>Monaco Editor</span>
+              <span>Xterm.js PTY</span>
+              <span>Docker Ready</span>
+            </div>
+
+            <div class="flagship-actions">
+              <a class="button primary" href="https://github.com/ChipCraftLab/embedxlab-ide" target="_blank" rel="noopener">
+                <span>View embedxlab-ide on GitHub</span>
+                <span class="btn-arrow">↗</span>
+              </a>
+              <button class="copy-clone-btn flagship-clone-btn" data-url="https://github.com/ChipCraftLab/embedxlab-ide.git" title="Copy git clone command">
+                <span class="btn-copy-icon">⎘</span>
+                <span class="btn-copy-text">Clone Repo</span>
+              </button>
+              <a class="button secondary coffee-btn" href="https://www.buymeacoffee.com/chipcraftlab" target="_blank" rel="noopener">
+                <span>☕ Buy Me a Coffee</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="flagship-visual">
+            <div class="terminal flagship-terminal">
+              <div class="terminal-bar">
+                <i></i><i></i><i></i><span>embedxlab-ide // build-pipeline</span>
+                <div class="term-status">DOCKER READY</div>
+              </div>
+              <pre><span class="muted">$</span> git clone https://github.com/ChipCraftLab/embedxlab-ide.git
+<span class="muted">$</span> docker-compose up -d --build
+
+<span class="cyan">[Toolchain]</span> arm-none-eabi-gcc 14.2 · cmake · ninja · arduino-cli
+<span class="cyan">[1/4]</span> Building CXX object CMakeFiles/mbed_app.dir/main.cpp.obj
+<span class="cyan">[2/4]</span> Linking CXX executable mbed_app.elf
+<span class="cyan">[3/4]</span> Generating mbed_app.bin (15.5 KB) &amp; mbed_app.hex (43.8 KB)
+<span class="cyan">[4/4]</span> Parsed memory map: mbed_app.map (Flash / SRAM)
+
+<span class="white">[SUCCESS]</span> Build finished with exit code 0.
+<span class="cyan">READY &gt;&gt;</span> <span class="cursor"></span></pre>
+            </div>
+
+            <div class="flagship-stats">
+              <div class="stat-pill"><b>552+</b><span>Target Boards</span></div>
+              <div class="stat-pill"><b>4</b><span>WS Streams</span></div>
+              <div class="stat-pill"><b>22</b><span>Admin Modules</span></div>
+              <div class="stat-pill"><b>AGPL-3.0</b><span>Open License</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Selected Work Section -->
     <section id="work" class="section">
       <div class="section-head">
@@ -169,13 +277,19 @@
           <div class="corner-bracket c-tl"></div>
           <div class="corner-bracket c-tr"></div>
           <div class="card-top">
-            <span class="tag"><i class="tag-dot"></i>01 · EDA</span>
-            <span class="arrow">↗</span>
+            <span class="tag"><i class="tag-dot"></i>01 · FLAGSHIP EDA</span>
+            <a href="https://github.com/ChipCraftLab/embedxlab-ide" target="_blank" rel="noopener" class="arrow" title="Open EmbedXLab IDE on GitHub">↗</a>
           </div>
           <div class="icon">▣</div>
-          <h3>EmbedXLab IDE</h3>
-          <p>An AI-assisted electronics development environment bringing code generation, simulation, debugging and engineering workflows into one unified workspace.</p>
-          <div class="chips"><span>IDE</span><span>AI</span><span>Embedded</span><span>Firmware</span></div>
+          <h3><a href="https://github.com/ChipCraftLab/embedxlab-ide" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">EmbedXLab IDE</a></h3>
+          <p>Cloud-native embedded firmware IDE with ARM GCC 14, Mbed CE, ESP32/Arduino CLI, Web Serial flashing, GDB/SVD debugging, and Docker deployment.</p>
+          <div class="chips"><span>ARM GCC 14</span><span>ESP32</span><span>Web Serial</span><span>AGPL-3.0</span></div>
+          <div class="card-action-bar">
+            <a href="#embedxlab" class="jump-lab-btn">
+              <span>Explore EmbedXLab IDE</span>
+              <span class="btn-arrow-down">↑</span>
+            </a>
+          </div>
         </article>
 
         <article class="card tilt-target">
